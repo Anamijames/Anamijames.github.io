@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anami James A | AI and ML Engineer</title>
+<meta name="description" content="Anami James A builds machine learning, LLM and full-stack systems and ships them as live apps. Fraud detection, RAG, multi-agent AI and backend projects.">
+<meta property="og:title" content="Anami James A | AI and ML Engineer">
+<meta property="og:description" content="Machine learning and LLM systems, shipped as live apps.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f5; --ink:#101826; --muted:#546074; --line:#cbd3df; --accent:#2447f9; --accent-ink:#ffffff;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#0d1220; --ink:#e8ecf5; --muted:#9aa5ba; --line:#263149; --accent:#8da0ff; --accent-ink:#0d1220; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:1.0625rem;line-height:1.6;font-variation-settings:"wght" 400,"wdth" 100}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.5rem}
+
+/* top bar */
+header.bar{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0;gap:1rem;flex-wrap:wrap}
+header.bar b{font-variation-settings:"wght" 700}
+nav{display:flex;gap:1.5rem;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+
+/* hero: the one memorable thing */
+.hero{padding:clamp(2rem,8vw,6rem) 0 clamp(2.5rem,6vw,4.5rem)}
+h1{margin:0;font-size:clamp(3.6rem,15.5vw,12.5rem);line-height:.9;letter-spacing:-.03em;font-weight:400}
+h1 .ln{display:block;white-space:nowrap}
+h1 .ch{display:inline-block;font-variation-settings:"wght" 250,"wdth" 80}
+.role{margin:1.75rem 0 0;font-size:clamp(1.4rem,3.4vw,2.2rem);font-variation-settings:"wght" 600;color:var(--accent);min-height:1.4em}
+.role::after{content:"";display:inline-block;width:.09em;height:.95em;background:currentColor;margin-left:.12em;vertical-align:-.1em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lede{max-width:34rem;margin:1.25rem 0 0;font-size:1.25rem;line-height:1.5}
+.cta{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:2rem}
+.btn{display:inline-block;padding:.8rem 1.35rem;border:2px solid var(--ink);text-decoration:none;font-variation-settings:"wght" 600;border-radius:999px}
+.btn.fill{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* sections */
+section{padding:clamp(2.5rem,6vw,4.5rem) 0;border-top:1px solid var(--line)}
+h2{margin:0 0 2rem;font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.05;letter-spacing:-.02em;font-variation-settings:"wght" 700,"wdth" 90}
+h3{margin:0;font-size:1.35rem;line-height:1.2;font-variation-settings:"wght" 650}
+.muted{color:var(--muted)}
+.two{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:1.5rem 3rem}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+ul.plain{margin:.75rem 0 0;padding-left:1.15rem;max-width:44rem}
+ul.plain li{margin:.45rem 0}
+
+/* projects as a ledger, not a card grid */
+.proj{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:.5rem 3rem;padding:1.6rem 0;border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:0;padding-top:0}
+.proj p{margin:.35rem 0 0;max-width:44rem}
+.proj .stack{color:var(--muted);font-size:.98rem}
+.proj .links{display:flex;gap:1.25rem;flex-wrap:wrap;margin-top:.7rem}
+.proj .links a{font-variation-settings:"wght" 650;color:var(--accent)}
+.proj.feat h3{font-size:1.7rem}
+.fig{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1;font-variation-settings:"wght" 750,"wdth" 85;color:var(--accent);letter-spacing:-.02em}
+.figcap{color:var(--muted);font-size:.95rem;margin-top:.25rem}
+@media(max-width:720px){.proj{grid-template-columns:1fr}}
+
+dl{margin:0}
+dl dt{font-variation-settings:"wght" 650;margin-top:1.1rem}
+dl dt:first-child{margin-top:0}
+dl dd{margin:.15rem 0 0;max-width:44rem}
+#repos{list-style:none;margin:0;padding:0;max-width:44rem}
+#repos li{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-top:1px solid var(--line)}
+#repos li:first-child{border-top:0}
+footer{padding:2rem 0 3rem;color:var(--muted);border-top:1px solid var(--line);font-size:.95rem}
+.sr{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.role::after{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <b>Anami James A</b>
+    <nav aria-label="Sections">
+      <a href="#work">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+  <div class="hero">
+    <h1 id="name" aria-label="Anami James A"><span class="ln">Anami</span><span class="ln">James A</span></h1>
+    <p class="role" id="role" aria-live="off"></p>
+    <p class="lede">I build machine learning and LLM systems, then ship them as live apps you can try. My fraud model reaches 0.93 ROC-AUC on data where only 3.5% of transactions are fraud.</p>
+    <div class="cta">
+      <a class="btn fill" href="#projects">See my projects</a>
+      <a class="btn" href="resume.pdf">Download resume</a>
+      <a class="btn" href="mailto:anamijames03@gmail.com">Email me</a>
+    </div>
+  </div>
+
+  <section id="work">
+    <h2>Experience</h2>
+    <div class="two">
+      <div><h3>AI Intern</h3><div class="muted">Inventeron Technologies, Bangalore<br>Feb to May 2026</div></div>
+      <div>
+        <p style="margin:0;max-width:44rem">Built an end-to-end fraud-detection pipeline covering ingestion, preprocessing, training, evaluation and experiment tracking.</p>
+        <ul class="plain">
+          <li>Reached 0.93 ROC-AUC (98% accuracy) on a held-out test set of the IEEE-CIS data, using Python, scikit-learn, MLflow, GitHub Actions and Supabase.</li>
+          <li>Engineered features (imputation, encoding, scaling, a K-Means cluster feature) and found key fraud risk factors through exploratory analysis.</li>
+          <li>Compared five classifiers on F1 and ROC-AUC instead of accuracy alone, because accuracy hides missed fraud when fraud is rare.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+
+    <article class="proj feat">
+      <div><div class="fig">0.93</div><div class="figcap">ROC-AUC on held-out data, 82% precision and 51% recall on fraud</div></div>
+      <div>
+        <h3>Multi-Model Fraud Detection System</h3>
+        <p>Fraud is only 3.5% of the IEEE-CIS transactions, so I handled imbalance with SMOTE, compared five models on F1 and ROC-AUC, and tuned XGBoost with Optuna. A Streamlit app scores a transaction live with XGBoost or LightGBM and shows fraud probability, confidence and a risk meter.</p>
+        <p class="stack">Python, XGBoost, LightGBM, SMOTE, Optuna, K-Means, Streamlit</p>
+        <div class="links"><a href="https://multimodel-fraud-detection-system.streamlit.app/">Live demo</a><a href="https://github.com/Anamijames/MultiModel-Fraud-Detection-System">GitHub</a></div>
+      </div>
+    </article>
+
+    <article class="proj feat">
+      <div><div class="fig">RAG</div><div class="figcap">Every answer shows its source</div></div>
+      <div>
+        <h3>Seismic Reporter</h3>
+        <p>Ask questions about recent earthquakes and get answers grounded in USGS data. The app ingests the feed, embeds records with sentence-transformers, retrieves matches from FAISS and has Llama 3.1 on Groq write the answer, with source snippets shown. I added Docker Compose, optional MLflow latency tracking and pytest tests, and fixed a bug that broke queries when the index was missing.</p>
+        <p class="stack">Python, FAISS, sentence-transformers, Groq (Llama 3.1), Streamlit, Docker, MLflow, pytest</p>
+        <div class="links"><a href="https://seismic-reporter.streamlit.app/">Live demo</a><a href="https://github.com/Anamijames/Seismic-Reporter-Agentic-AI">GitHub</a></div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div><h3>Smart Task Analyzer</h3></div>
+      <div>
+        <p>Full-stack task prioritizer with an Eisenhower matrix and sortable lists. A Django REST service holds the tasks, and a FastAPI machine learning microservice supplies scoring weights. If the ML service is down or slow, a timeout-safe fallback keeps the app working.</p>
+        <p class="stack">React, Django REST Framework, FastAPI, Redis, Docker Compose</p>
+        <div class="links"><a href="https://github.com/Anamijames/Smart-Task-Analyzer">GitHub</a></div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div><h3>URL Shortener</h3></div>
+      <div>
+        <p>A Flask API that turns long URLs into Base62 short codes. Redirects check Redis first and fall back to PostgreSQL on a miss (cache-aside), and Redis atomic counters with expiry rate-limit each IP. Docker Compose health checks make sure the database and cache are ready before the API starts.</p>
+        <p class="stack">Python, Flask, PostgreSQL, Redis, Docker Compose</p>
+        <div class="links"><a href="https://github.com/Anamijames/URL-Shortener">GitHub</a></div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div><h3>Blog Writing Crew</h3></div>
+      <div>
+        <p>A multi-agent system where a researcher, a writer and an editor agent hand work to each other to produce a finished blog post on any topic. I later added a social media agent that turns the post into a Twitter/X thread and a LinkedIn post without changing the other agents.</p>
+        <p class="stack">CrewAI, Gemini API, YAML, Python</p>
+        <div class="links"><a href="https://github.com/Anamijames/Blog_writing_using_CrewAI">GitHub</a></div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div><h3>Diabetes Prediction App</h3></div>
+      <div>
+        <p>Decision tree classifier on the Pima Indians dataset. I treated impossible zeros as missing values, tuned the tree with GridSearchCV (a depth-3 tree beat the overfit depth-14 baseline) and deployed it. Test accuracy is 69.5% with 0.77 ROC-AUC, and recall on diabetic cases is low at 28%, which I am working on.</p>
+        <p class="stack">scikit-learn, GridSearchCV, Pandas, Streamlit</p>
+        <div class="links"><a href="https://anamijames-diabetesprediction-app-using-decision-tr-app-0howsb.streamlit.app/">Live demo</a><a href="https://github.com/Anamijames/Diabetes-Prediction-App-Using-Decision-Tree">GitHub</a></div>
+      </div>
+    </article>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl>
+      <dt>Machine learning</dt><dd>scikit-learn, XGBoost, LightGBM, Pandas, NumPy, SMOTE, Optuna, K-Means, model evaluation with F1 and ROC-AUC</dd>
+      <dt>LLMs and generative AI</dt><dd>RAG, FAISS, ChromaDB, sentence-transformers, LangChain, Groq API, Ollama, CrewAI</dd>
+      <dt>Deep learning and graph ML</dt><dd>PyTorch, PyTorch Geometric, graph neural networks, LSTM and Transformer encoders, time-series forecasting</dd>
+      <dt>Backend and web</dt><dd>FastAPI, Flask, Django REST, React, Node.js, PostgreSQL, MySQL, Redis, microservices</dd>
+      <dt>Tools and languages</dt><dd>Python, SQL, C, C++, Java, JavaScript, Docker, Docker Compose, Git, GitHub Actions, MLflow, pytest, Streamlit</dd>
+    </dl>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="two">
+      <div><h3>B.E. Computer Science and Engineering</h3><div class="muted">IoT, Cybersecurity and Blockchain Technology<br>Sep 2022 to Aug 2026</div></div>
+      <div>
+        <p style="margin:0;max-width:44rem">Yenepoya Institute of Technology, Karnataka. CGPA 9.28/10 and VTU 8th Rank Holder (2022 to 2026).</p>
+        <ul class="plain">
+          <li>Spoken Tutorial (IIT Bombay): Python, Java, PHP and MySQL, Linux</li>
+          <li>NPTEL: Cryptography and Network Security, IoT</li>
+          <li>BuildOnChain24 Web3 Hackathon: participant</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Let’s talk</h2>
+    <p style="max-width:34rem;margin:0 0 1.5rem">I’m looking for AI Engineer, ML Engineer and Software Engineer roles. The fastest way to reach me is email.</p>
+    <div class="cta" style="margin-top:0">
+      <a class="btn fill" href="mailto:anamijames03@gmail.com">anamijames03@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/anami-james-a-9bb092333">LinkedIn</a>
+      <a class="btn" href="https://github.com/Anamijames">GitHub</a>
+    </div>
+    <h3 style="margin:3rem 0 .75rem">Recently pushed to GitHub</h3>
+    <ul id="repos"><li class="muted">Loading latest repositories</li></ul>
+  </section>
+  </main>
+
+  <footer>&copy; 2026 Anami James A</footer>
+</div>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1. Kinetic name: letters thicken and widen near the pointer, and ripple on touch screens */
+  var letters = [];
+  document.querySelectorAll('#name .ln').forEach(function(line){
+    var t = line.textContent; line.textContent = '';
+    for (var i = 0; i < t.length; i++){
+      var s = document.createElement('span');
+      s.className = 'ch'; s.setAttribute('aria-hidden','true');
+      s.textContent = t[i] === ' ' ? '\u00A0' : t[i];
+      line.appendChild(s);
+      letters.push({el:s, w:250, d:80, i:letters.length});
+    }
+  });
+  var mx = null, my = null;
+  addEventListener('pointermove', function(e){
+    if (e.pointerType === 'touch') return;
+    mx = e.clientX; my = e.clientY;
+  });
+  document.addEventListener('pointerleave', function(){ mx = my = null; });
+
+  function frame(t){
+    for (var k = 0; k < letters.length; k++){
+      var L = letters[k], tw, td;
+      if (mx === null){                       /* idle or touch: slow travelling wave */
+        var p = (Math.sin(t / 900 - L.i * 0.55) + 1) / 2;
+        tw = 250 + p * 450; td = 80 + p * 20;
+      } else {                                /* pointer: closer means heavier and wider */
+        var r = L.el.getBoundingClientRect();
+        var dist = Math.hypot(mx - (r.left + r.width/2), my - (r.top + r.height/2));
+        var n = 1 - Math.min(dist, 320) / 320;
+        tw = 250 + n * 550; td = 80 + n * 20;
+      }
+      L.w += (tw - L.w) * 0.14; L.d += (td - L.d) * 0.14;
+      L.el.style.fontVariationSettings = '"wght" ' + L.w.toFixed(0) + ',"wdth" ' + L.d.toFixed(0);
+    }
+    requestAnimationFrame(frame);
+  }
+  if (reduce){ letters.forEach(function(L){ L.el.style.fontVariationSettings = '"wght" 700,"wdth" 100'; }); }
+  else requestAnimationFrame(frame);
+
+  /* 2. Role typewriter */
+  var roles = ['AI Engineer','ML Engineer','Software Engineer'];
+  var roleEl = document.getElementById('role');
+  if (reduce){ roleEl.textContent = roles.join(', '); roleEl.style.minHeight = '0'; }
+  else {
+    var ri = 0, ci = 0, del = false;
+    (function type(){
+      var w = roles[ri]; roleEl.textContent = w.slice(0, ci);
+      if (!del && ci === w.length){ del = true; return setTimeout(type, 1400); }
+      if (del && ci === 0){ del = false; ri = (ri + 1) % roles.length; }
+      ci += del ? -1 : 1;
+      setTimeout(type, del ? 45 : 95);
+    })();
+  }
+
+  /* 3. Live GitHub activity */
+  var list = document.getElementById('repos');
+  fetch('https://api.github.com/users/Anamijames/repos?sort=pushed&per_page=6')
+    .then(function(r){ if (!r.ok) throw 0; return r.json(); })
+    .then(function(repos){
+      list.innerHTML = '';
+      repos.forEach(function(r){
+        var li = document.createElement('li');
+        var a = document.createElement('a'); a.href = r.html_url; a.textContent = r.name;
+        var d = document.createElement('span'); d.className = 'muted';
+        d.textContent = new Date(r.pushed_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+        li.appendChild(a); li.appendChild(d); list.appendChild(li);
+      });
+    })
+    .catch(function(){
+      list.innerHTML = '<li><a href="https://github.com/Anamijames">See all repositories on GitHub</a></li>';
+    });
+})();
+</script>
+</body>
+</html>
