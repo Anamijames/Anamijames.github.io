@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anami James A | AI and ML Engineer</title>
-<meta name="description" content="Anami James A builds machine learning, LLM and full-stack systems and ships them as live apps. Fraud detection, RAG, multi-agent AI and backend projects.">
+<meta name="description" content="Anami James A builds machine learning, LLM and full-stack systems and ships them as live apps. Fraud detection, RAG, offline manga translation, multi-agent AI and backend projects.">
 <meta property="og:title" content="Anami James A | AI and ML Engineer">
 <meta property="og:description" content="Machine learning and LLM systems, shipped as live apps.">
 <meta property="og:type" content="website">
@@ -96,7 +96,7 @@ footer{padding:2rem 0 3rem;color:var(--muted);border-top:1px solid var(--line);f
   <div class="hero">
     <h1 id="name" aria-label="Anami James A"><span class="ln">Anami</span><span class="ln">James A</span></h1>
     <p class="role" id="role" aria-live="off"></p>
-    <p class="lede">I build machine learning and LLM systems, then ship them as live apps you can try. My fraud model reaches 0.93 ROC-AUC on data where only 3.5% of transactions are fraud.</p>
+    <p class="lede">I build machine learning and LLM systems, then ship them as live apps you can try. My time-aware fraud model reaches 0.913 ROC-AUC on 590K transactions where only 3.5% are fraud.</p>
     <div class="cta">
       <a class="btn fill" href="#projects">See my projects</a>
       <a class="btn" href="resume.pdf">Download resume</a>
@@ -111,7 +111,7 @@ footer{padding:2rem 0 3rem;color:var(--muted);border-top:1px solid var(--line);f
       <div>
         <p style="margin:0;max-width:44rem">Built an end-to-end fraud-detection pipeline covering ingestion, preprocessing, training, evaluation and experiment tracking.</p>
         <ul class="plain">
-          <li>Reached 0.93 ROC-AUC (98% accuracy) on a held-out test set of the IEEE-CIS data, using Python, scikit-learn, MLflow, GitHub Actions and Supabase.</li>
+          <li>Reached 0.913 ROC-AUC and 0.562 PR-AUC on a time-split test set of the IEEE-CIS data, using Python, scikit-learn, MLflow, GitHub Actions and Supabase.</li>
           <li>Engineered features (imputation, encoding, scaling, a K-Means cluster feature) and found key fraud risk factors through exploratory analysis.</li>
           <li>Compared five classifiers on F1 and ROC-AUC instead of accuracy alone, because accuracy hides missed fraud when fraud is rare.</li>
         </ul>
@@ -123,22 +123,32 @@ footer{padding:2rem 0 3rem;color:var(--muted);border-top:1px solid var(--line);f
     <h2>Projects</h2>
 
     <article class="proj feat">
-      <div><div class="fig">0.93</div><div class="figcap">ROC-AUC on held-out data, 82% precision and 51% recall on fraud</div></div>
+      <div><div class="fig">0.913</div><div class="figcap">ROC-AUC on a time-split test set, PR-AUC 0.562, fraud is only 3.5% of 590K transactions</div></div>
       <div>
         <h3>Multi-Model Fraud Detection System</h3>
-        <p>Fraud is only 3.5% of the IEEE-CIS transactions, so I handled imbalance with SMOTE, compared five models on F1 and ROC-AUC, and tuned XGBoost with Optuna. A Streamlit app scores a transaction live with XGBoost or LightGBM and shows fraud probability, confidence and a risk meter.</p>
-        <p class="stack">Python, XGBoost, LightGBM, SMOTE, Optuna, K-Means, Streamlit</p>
+        <p>A team project that ranks IEEE-CIS card transactions by fraud risk. Models train on the past and are tested on the future, with leakage-safe features, and I tuned them with Optuna. The best model, LightGBM, beat XGBoost and CatBoost. A Streamlit app scores single payments or CSV batches and shows what drove each score.</p>
+        <p class="stack">Python, pandas, NumPy, scikit-learn, LightGBM, XGBoost, CatBoost, Optuna, Plotly, Streamlit</p>
         <div class="links"><a href="https://multimodel-fraud-detection-system.streamlit.app/">Live demo</a><a href="https://github.com/Anamijames/MultiModel-Fraud-Detection-System">GitHub</a></div>
       </div>
     </article>
 
     <article class="proj feat">
-      <div><div class="fig">RAG</div><div class="figcap">Every answer shows its source</div></div>
+      <div><div class="fig">Offline</div><div class="figcap">Runs on your own machine, on CPU</div></div>
+      <div>
+        <h3>Offline Manga Studio</h3>
+        <p>Translates Chinese, Japanese and Korean manga, manhua and manhwa pages into English with nothing leaving your computer. It finds the text and speech bubbles, translates each page in context with a local model, removes the original lettering and typesets the English back in. It runs as a web app or from the command line.</p>
+        <p class="stack">Python, RapidOCR, ONNX Runtime, OpenCV, NumPy, Pillow, Qwen via Ollama, Streamlit, Docker</p>
+        <div class="links"><a href="https://github.com/Anamijames/Offline-Manga-Studio">GitHub</a></div>
+      </div>
+    </article>
+
+    <article class="proj feat">
+      <div><div class="fig">RAG</div><div class="figcap">Every answer links to its source</div></div>
       <div>
         <h3>Seismic Reporter</h3>
-        <p>Ask questions about recent earthquakes and get answers grounded in USGS data. The app ingests the feed, embeds records with sentence-transformers, retrieves matches from FAISS and has Llama 3.1 on Groq write the answer, with source snippets shown. I added Docker Compose, optional MLflow latency tracking and pytest tests, and fixed a bug that broke queries when the index was missing.</p>
-        <p class="stack">Python, FAISS, sentence-transformers, Groq (Llama 3.1), Streamlit, Docker, MLflow, pytest</p>
-        <div class="links"><a href="https://seismic-reporter.streamlit.app/">Live demo</a><a href="https://github.com/Anamijames/Seismic-Reporter-Agentic-AI">GitHub</a></div>
+        <p>Ask questions about the last 30 days of earthquakes from the live USGS feed and get answers with links to the source events. It combines meaning and keyword search, re-ranks the results, calculates counts and rankings directly instead of asking the LLM, and withholds answers the evidence does not support. It ships with an evaluation suite, tests and CI.</p>
+        <p class="stack">Python, FAISS, BM25, sentence-transformers, cross-encoder re-ranking, Groq, Streamlit, pytest, Docker, GitHub Actions</p>
+        <div class="links"><a href="https://seismic-reporter.streamlit.app/">Live demo</a><a href="https://github.com/Anamijames/Seismic-Reporter-Enterprise-RAG">GitHub</a></div>
       </div>
     </article>
 
@@ -170,6 +180,15 @@ footer{padding:2rem 0 3rem;color:var(--muted);border-top:1px solid var(--line);f
     </article>
 
     <article class="proj">
+      <div><h3>Automate Your Calendar with AI</h3></div>
+      <div>
+        <p>An n8n workflow that uses ChatGPT to turn a short message into a Google Calendar event, built to learn AI workflows, dynamic expressions and system messages for accurate scheduling.</p>
+        <p class="stack">n8n, ChatGPT, Google Calendar</p>
+        <div class="links"><a href="https://github.com/Anamijames/Automate-Your-Calendar-with-AI">GitHub</a></div>
+      </div>
+    </article>
+
+    <article class="proj">
       <div><h3>Diabetes Prediction App</h3></div>
       <div>
         <p>Decision tree classifier on the Pima Indians dataset. I treated impossible zeros as missing values, tuned the tree with GridSearchCV (a depth-3 tree beat the overfit depth-14 baseline) and deployed it. Test accuracy is 69.5% with 0.77 ROC-AUC, and recall on diabetic cases is low at 28%, which I am working on.</p>
@@ -182,8 +201,9 @@ footer{padding:2rem 0 3rem;color:var(--muted);border-top:1px solid var(--line);f
   <section id="skills">
     <h2>Skills</h2>
     <dl>
-      <dt>Machine learning</dt><dd>scikit-learn, XGBoost, LightGBM, Pandas, NumPy, SMOTE, Optuna, K-Means, model evaluation with F1 and ROC-AUC</dd>
-      <dt>LLMs and generative AI</dt><dd>RAG, FAISS, ChromaDB, sentence-transformers, LangChain, Groq API, Ollama, CrewAI</dd>
+      <dt>Machine learning</dt><dd>scikit-learn, XGBoost, LightGBM, CatBoost, Pandas, NumPy, Plotly, SMOTE, Optuna, K-Means, model evaluation with F1, ROC-AUC and PR-AUC</dd>
+      <dt>LLMs and generative AI</dt><dd>RAG, FAISS, BM25, cross-encoder re-ranking, ChromaDB, sentence-transformers, LangChain, Groq API, Ollama, Qwen, CrewAI, Gemini, n8n</dd>
+      <dt>Vision and OCR</dt><dd>OpenCV, RapidOCR, ONNX Runtime, Pillow</dd>
       <dt>Deep learning and graph ML</dt><dd>PyTorch, PyTorch Geometric, graph neural networks, LSTM and Transformer encoders, time-series forecasting</dd>
       <dt>Backend and web</dt><dd>FastAPI, Flask, Django REST, React, Node.js, PostgreSQL, MySQL, Redis, microservices</dd>
       <dt>Tools and languages</dt><dd>Python, SQL, C, C++, Java, JavaScript, Docker, Docker Compose, Git, GitHub Actions, MLflow, pytest, Streamlit</dd>
